@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Digdaya One — Ekosistem CBN Fiber, DramaHits &amp; PasarGames</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="app-backdrop min-h-screen flex items-center justify-center sm:py-4">
+
+  <!-- Bingkai Smartphone Asli (390px x 844px) -->
+  <div class="mobile-shell">
+
+    <!-- Notifikasi Singkat -->
+    <div id="toast-container" class="absolute top-14 left-3 right-3 z-50 flex flex-col items-center gap-2 pointer-events-none"></div>
+
+    <!-- Header Aplikasi Modern -->
+    <header class="shrink-0 px-3.5 pt-3 pb-2.5 glass-header z-20 space-y-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-[10px] bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center shrink-0 shadow-md shadow-blue-600/25">
+            <svg width="19" height="19" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Digdaya">
+              <path d="M8 7H20.5C28.5081 7 34 12.6 34 20C34 27.4 28.5081 33 20.5 33H8V7Z" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round"></path>
+              <circle cx="14" cy="20" r="2.5" fill="#FFFFFF"></circle>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <span id="header-page-title" class="font-display font-bold text-[15px] tracking-tight text-white block truncate">Beranda</span>
+            <div class="text-[10.5px] text-gray-400 truncate">CBN × Digdaya</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button data-nav="rewards" class="flex items-center gap-2 bg-[#1F2227] border border-white/10 hover:border-blue-500/50 rounded-[10px] px-2.5 py-1.5 transition active:scale-[0.97]" title="Saldo Koin & Poin">
+            <span class="flex items-center gap-1">
+              <span class="material-symbols-outlined text-amber-400 text-[13px]">monetization_on</span>
+              <span id="header-coins" class="font-mono-tech text-[11px] font-bold text-amber-300 tabular-nums">300</span>
+            </span>
+            <span class="w-px h-3 bg-white/10"></span>
+            <span class="flex items-center gap-1">
+              <span class="material-symbols-outlined text-blue-400 text-[13px]">stars</span>
+              <span id="header-points" class="font-mono-tech text-[11px] font-bold text-blue-300 tabular-nums">1,450</span>
+            </span>
+          </button>
+          <button data-action="reset-demo" class="w-8 h-8 rounded-[10px] bg-[#1F2227] border border-white/10 hover:border-white/25 flex items-center justify-center text-gray-400 hover:text-white transition active:scale-[0.95]" title="Ulangi Demo">
+            <span class="material-symbols-outlined text-[17px]">restart_alt</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Segmented Switcher -->
+      <div class="grid grid-cols-4 gap-1 bg-[#121316] p-1 rounded-[10px] border border-white/[0.06]">
+        <button data-mode-pill="user" data-nav="growth" class="text-[10.5px] font-semibold py-1.5 rounded-[10px] transition text-center">
+          Aplikasi
+        </button>
+        <button data-mode-pill="helix-360" data-nav="helix-360" class="text-[10.5px] font-semibold py-1.5 rounded-[10px] transition text-center">
+          Helix 360
+        </button>
+        <button data-mode-pill="densplay" data-nav="densplay" class="text-[10.5px] font-semibold py-1.5 rounded-[10px] transition text-center">
+          DensPlay
+        </button>
+        <button data-mode-pill="care-ai" data-nav="care-ai" class="text-[10.5px] font-semibold py-1.5 rounded-[10px] transition text-center">
+          Bantuan
+        </button>
+      </div>
+    </header>
+
+    <!-- Area Halaman Terfragmentasi -->
+    <main id="main-scroll" class="flex-1 overflow-y-auto no-scrollbar px-3.5 pt-3.5 pb-4">
+      <div id="page-content"></div>
+    </main>
+
+    <!-- Navigasi Bawah (5 Halaman Utama) -->
+    <nav class="shrink-0 glass-nav px-2 py-1.5 z-20">
+      <div class="grid grid-cols-5 gap-1 items-center">
+        <button data-nav-tab="growth" class="flex flex-col items-center justify-center py-1.5 rounded-[10px] gap-0.5 text-blue-400 transition active:scale-95">
+          <span class="material-symbols-outlined text-[19px]">home</span>
+          <span class="text-[9.5px] font-medium">Beranda</span>
+        </button>
+        <button data-nav-tab="dramahits" class="flex flex-col items-center justify-center py-1.5 rounded-[10px] gap-0.5 text-gray-400 transition active:scale-95">
+          <span class="material-symbols-outlined text-[19px]">play_circle</span>
+          <span class="text-[9.5px] font-medium">DramaHits</span>
+        </button>
+        <button data-nav-tab="pasargames" class="flex flex-col items-center justify-center py-1.5 rounded-[10px] gap-0.5 text-gray-400 transition active:scale-95">
+          <span class="material-symbols-outlined text-[19px]">stadia_controller</span>
+          <span class="text-[9.5px] font-medium">PasarGames</span>
+        </button>
+        <button data-nav-tab="rewards" class="flex flex-col items-center justify-center py-1.5 rounded-[10px] gap-0.5 text-gray-400 transition active:scale-95">
+          <span class="material-symbols-outlined text-[19px]">redeem</span>
+          <span class="text-[9.5px] font-medium">Poin</span>
+        </button>
+        <button data-nav-tab="cbn-id" class="flex flex-col items-center justify-center py-1.5 rounded-[10px] gap-0.5 text-gray-400 transition active:scale-95">
+          <span class="material-symbols-outlined text-[19px]">fingerprint</span>
+          <span class="text-[9.5px] font-medium">Akun</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Overlay Modal -->
+    <div id="modal-overlay" class="hidden absolute inset-0 z-40 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3"></div>
+
+  </div>
+
+  <script defer src="data.js"></script>
+  <script defer src="pages.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
